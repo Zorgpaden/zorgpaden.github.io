@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype e-learning zorgpaden</title>
+<meta name="claude:search" content="Prototype van een e-learning voor artsen over de klinische zorgpaden van de kinesitherapie: onderste ledematen, bovenste ledematen, lage rug en nek. Drie vormen om te vergelijken: een korte module met kennischeck, een interactieve verwijscheck met casussen, en een klikbaar lichaamsschema met het verloop van de screening. Rustige witte pagina met teal en koraal accenten. Teksten zijn rechtstreeks in de pagina te bewerken en als nieuw bestand op te slaan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1719);--bg2:light-dark(#eef5f4,#172427);--ink:light-dark(#13202b,#e8eef0);--soft:light-dark(#46525e,#b5c2c6);--teal:light-dark(#0d7680,#4fc1c6);--coral:light-dark(#c2410c,#fb923c);--line:light-dark(#d5e0e0,#2a3a3d);--ok:light-dark(#0f7a3d,#4ade80);--no:light-dark(#b42318,#f97066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Libre Franklin',Arial,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.pill{display:inline-block;font-size:14px;font-weight:600;color:var(--coral);border:1px solid var(--coral);border-radius:99px;padding:2px 12px;margin-bottom:12px}
+.tbd{background:light-dark(#fff1e6,#3a2416);color:var(--ink);border-radius:4px;padding:0 5px;font-size:.92em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:8px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav.top a[aria-current=page]{background:var(--teal);color:var(--bg)}
+nav.top .brand{font-family:'Libre Franklin',sans-serif;font-weight:800;margin-right:auto;padding-left:0}
+</style>
+<style>
+#start .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+#start .lead{font-size:20px;color:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.opt{display:block;text-decoration:none;color:var(--ink);background:var(--bg2);border-radius:14px;padding:24px;border:2px solid transparent}
+.opt:hover{border-color:var(--teal)}
+.opt b{display:block;font-family:'Libre Franklin',sans-serif;font-size:22px;margin-bottom:6px}
+.opt span{color:var(--soft);font-size:16px}
+.opt em{display:block;font-style:normal;color:var(--teal);font-weight:600;margin-top:10px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.paths div{background:var(--teal);color:var(--bg);border-radius:12px;padding:18px 18px 22px;font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:20px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.paths div small{font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:15px;opacity:.9}
+.paths div:nth-child(2),.paths div:nth-child(3){background:var(--coral)}
+@media(max-width:760px){#start .hero,.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#optie-a .grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;margin-top:20px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps button{width:100%;text-align:left;background:none;border:0;border-left:4px solid var(--line);padding:10px 14px;color:var(--soft);min-height:44px}
+.steps button[aria-current=step]{border-color:var(--teal);color:var(--ink);font-weight:600;background:var(--bg2)}
+.steps button.done{color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.panel{background:var(--bg2);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{border:2px solid var(--teal);background:none;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{background:var(--bg);border-radius:12px;padding:18px 20px}
+.box h3{font-size:17px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}.box li{margin-bottom:4px}
+.yes h3{color:var(--ok)}.no h3{color:var(--no)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.flow div{background:var(--bg);border-radius:10px;padding:12px;font-size:15px;border-top:4px solid var(--teal)}
+.flow b{display:block;font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.btn{background:var(--teal);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;min-height:44px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.q{margin-bottom:22px}.q p{font-weight:600}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ans button{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);min-height:44px}
+.ans button.right{border-color:var(--ok)}.ans button.wrong{border-color:var(--no)}
+.fb{margin-top:8px;font-size:16px}
+@media(max-width:760px){#optie-a .grid,.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<style>
+#optie-b .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:14px}
+.crumbs span{background:var(--bg);border-radius:99px;padding:3px 10px;color:var(--soft)}
+.result{border-radius:12px;padding:18px 20px;background:var(--bg);border-left:6px solid var(--teal)}
+.result.stop{border-left-color:var(--coral)}
+.result h3{font-size:20px}
+.case{background:var(--bg);border-radius:12px;padding:18px 20px}
+.case .who{font-size:14px;color:var(--soft);margin-bottom:4px}
+.score{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:18px;color:var(--teal)}
+@media(max-width:860px){#optie-b .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#optie-c .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;margin-top:20px;align-items:start}
+#body{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+#body .reg{cursor:pointer;fill:var(--line);transition:fill .2s}
+#body .reg:hover,#body .reg:focus{fill:light-dark(#9fd3d6,#2f6f74);outline:none}
+#body .reg.on{fill:var(--teal)}
+#body .base{fill:light-dark(#e6ecec,#22302f)}
+#body text{font:600 13px 'Source Sans 3',sans-serif;fill:var(--ink)}
+.tl{display:flex;flex-direction:column;gap:0;margin:10px 0 18px}
+.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl b{color:var(--teal)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.tools span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
+@media(max-width:860px){#optie-c .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#naslag .doc{max-width:980px}
+#naslag table{border-collapse:collapse;width:100%;font-size:16px}
+#naslag th,#naslag td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+#naslag th{color:var(--teal)}
+#naslag h2{margin-top:32px}
+#naslag .callout{background:var(--bg2);border-left:5px solid var(--coral);padding:12px 16px;border-radius:6px}
+#printbtn{margin:8px 0 16px}
+@media print{nav.top,footer,#printbtn{display:none}#naslag{padding:0}.view:not(#naslag){display:none!important}body{font-size:12px}}
+</style>
+<style>
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+</style>
+<nav class="top" aria-label="Onderdelen"><div class="wrap">
+<a class="brand" href="#start">Zorgpaden · e-learning</a>
+<a href="#optie-a" data-v="optie-a">A · Module</a>
+<a href="#optie-b" data-v="optie-b">B · Verwijscheck</a>
+<a href="#optie-c" data-v="optie-c">C · Klikbaar overzicht</a>
+<a href="#naslag" data-v="naslag">Naslagdocument</a>
+</div></nav>
+
+<!-- START -->
+<section id="start" class="view band"><div class="wrap">
+<div class="hero">
+<div>
+<span class="pill" data-t="start.label"></span>
+<h1 data-t="start.titel"></h1>
+<p class="lead" data-t="start.intro"></p>
+<p style="font-size:15px;color:var(--soft)" data-t="start.noot"></p>
+</div>
+<div class="paths" id="sPaths" aria-label="De vier zorgpaden"></div>
+</div>
+<h2 style="margin-top:48px" data-t="start.optiesTitel"></h2>
+<div class="opts" id="sOpts"></div>
+<p style="margin-top:24px;font-size:16px;color:var(--soft)"><span data-t="start.slot"></span> <a href="#naslag" style="color:var(--teal)">Naar het naslagdocument</a></p>
+</div></section>
+
+<!-- OPTIE A -->
+<section id="optie-a" class="view band" hidden><div class="wrap">
+<span class="pill" data-t="moduleA.label"></span>
+<h2 data-t="moduleA.titel"></h2>
+<p style="color:var(--soft)" data-t="moduleA.intro"></p>
+<div class="grid">
+<div><div class="bar" aria-hidden="true"><i id="aBar"></i></div><ol class="steps" id="aSteps"></ol></div>
+<div class="panel" id="aPanel" aria-live="polite"></div>
+</div>
+</div></section>
+
+<!-- OPTIE B -->
+<section id="optie-b" class="view band" hidden><div class="wrap">
+<span class="pill" data-t="verwijscheck.label"></span>
+<h2 data-t="verwijscheck.titel"></h2>
+<p style="color:var(--soft)" data-t="verwijscheck.intro"></p>
+<div class="grid">
+<div class="panel"><h3 data-t="verwijscheck.boomTitel"></h3><div class="crumbs" id="bCrumbs"></div><div id="bTree" aria-live="polite"></div></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3 data-t="casussen.titel"></h3><span class="score" id="bScore"></span></div>
+<p style="font-size:14px;color:var(--soft)" data-t="casussen.noot"></p>
+<div id="bCase" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<!-- OPTIE C -->
+<section id="optie-c" class="view band" hidden><div class="wrap">
+<span class="pill" data-t="overzicht.label"></span>
+<h2 data-t="overzicht.titel"></h2>
+<p style="color:var(--soft)" data-t="overzicht.intro"></p>
+<div class="grid">
+<svg id="body" viewBox="0 0 240 440" role="group" aria-label="Lichaamsschema met vier zorgpaden">
+<ellipse class="base" cx="120" cy="38" rx="26" ry="30"/>
+<rect class="reg" data-p="nek" tabindex="0" role="button" aria-label="Nek" x="106" y="64" width="28" height="22" rx="6"/>
+<path class="reg" data-p="bl" tabindex="0" role="button" aria-label="Bovenste ledematen" d="M78 90 Q60 92 54 112 L36 200 Q32 222 40 236 L52 238 Q58 222 60 206 L78 130 Z M162 90 Q180 92 186 112 L204 200 Q208 222 200 236 L188 238 Q182 222 180 206 L162 130 Z"/>
+<path class="base" d="M80 88 Q120 80 160 88 L164 170 Q120 178 76 170 Z"/>
+<path class="reg" data-p="lr" tabindex="0" role="button" aria-label="Lage rug" d="M76 172 Q120 180 164 172 L166 214 Q120 224 74 214 Z"/>
+<path class="reg" data-p="ol" tabindex="0" role="button" aria-label="Onderste ledematen" d="M76 218 Q120 228 164 218 L160 300 L150 410 Q148 424 132 424 L128 424 L124 310 L116 310 L112 424 L108 424 Q92 424 90 410 L80 300 Z"/>
+<g style="pointer-events:none"><text x="140" y="80">Nek</text><text x="208" y="150">Arm</text><text x="120" y="200" text-anchor="middle">Lage rug</text><text x="120" y="270" text-anchor="middle">Been</text></g>
+</svg>
+<div class="panel" id="cPanel" aria-live="polite"></div>
+</div>
+</div></section>
+
+<!-- NASLAG -->
+<section id="naslag" class="view band" hidden><div class="wrap doc">
+<span class="pill">Naslagdocument voor artsen</span>
+<h1 style="font-size:clamp(28px,4vw,40px)" data-t="naslag.titel"></h1>
+<button id="printbtn" class="btn">Afdrukken of opslaan als pdf</button>
+<p class="callout" data-t="naslag.noot"></p>
+<div id="nBody"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p data-t="footer"></p>
+<p id="fMeta" style="font-size:13px"></p>
+</div></footer>
+
+<!-- EDITOR -->
+<style>
+#edBtn[hidden]{display:none}
+#eBar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:2px solid var(--coral);box-shadow:0 -4px 16px rgba(0,0,0,.12);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(2vw,12px)}
+#eBar[hidden]{display:none}
+#eBar .btn{padding:6px 11px;min-height:38px;font-size:14px}
+#eBar{gap:6px}
+#eMsg{margin-right:auto;font-size:15px;color:var(--soft);font-weight:600}
+body.editing{padding-bottom:90px}
+body.editing [data-e]{outline:1px dashed light-dark(#e2b8a3,#7a4a36);outline-offset:2px;border-radius:3px;cursor:text}
+body.editing [data-e]:hover{background:light-dark(#fff7f1,#2a1d16)}
+body.editing [data-e]:focus{outline:2px solid var(--coral);background:light-dark(#fff7f1,#2a1d16)}
+.ansd{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+.ansd.right{border-color:var(--ok)}
+#eBar .btn:disabled{opacity:.4;cursor:default}
+body.editing [data-e].flash{background:light-dark(#ffe3d1,#5a3320);transition:background .3s}
+@media print{#eBar{display:none!important}}
+#edBtn{position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#ed{position:fixed;inset:0 0 0 auto;width:min(620px,100%);z-index:30;background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.2);display:flex;flex-direction:column}
+#ed[hidden]{display:none}
+#ed .top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ed .top h3{margin:0 auto 0 0;font-size:20px}
+#ed .help{padding:12px 18px;font-size:14px;color:var(--soft);background:var(--bg2);margin:0;max-width:none}
+#ed .help code{background:var(--bg);padding:0 4px;border-radius:3px}
+#edForm{overflow-y:auto;padding:8px 18px 40px;flex:1}
+#edForm details{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 12px}
+#edForm summary{cursor:pointer;font-weight:700;padding:12px 0;font-family:'Libre Franklin',sans-serif}
+#edForm fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:8px 12px}
+#edForm legend{font-weight:600;font-size:14px;color:var(--teal);padding:0 4px}
+#edForm label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+#edForm label small{font-weight:400;color:var(--soft)}
+#edForm textarea,#edForm input{width:100%;font:16px/1.4 'Source Sans 3',Arial,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#edForm textarea{min-height:44px;resize:vertical}
+#edForm .row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+#edForm .mini{font-size:14px;padding:6px 10px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+#edMsg{font-size:14px;color:var(--ok);width:100%}
+@media print{#edBtn,#ed{display:none!important}}
+</style>
+<button id="edBtn" class="btn">Tekst bewerken</button>
+<div id="eBar" hidden role="toolbar" aria-label="Bewerken">
+<span id="eMsg" role="status"></span>
+<button class="btn ghost" id="eUndo" title="Laatste aanpassing ongedaan maken (Ctrl+Z)">↶ Ongedaan maken</button>
+<button class="btn ghost" id="eRedo" title="Opnieuw doen (Ctrl+Y)">↷ Opnieuw</button>
+<button class="btn ghost" id="eBold" title="Geselecteerde tekst vet maken"><b>Vet</b></button>
+<button class="btn ghost" id="eTbd" title="Geselecteerde tekst markeren als te bevestigen"><span class="tbd">Te bevestigen</span></button>
+<button class="btn ghost" id="eUn" title="Vet of markering weghalen waar de cursor staat">Opmaak weg</button>
+<button class="btn ghost" id="eMore">Meer opties</button>
+<button class="btn" id="eSave">Opslaan</button>
+<button class="btn ghost" id="eSaveA">Versie voor artsen</button>
+<button class="btn ghost" id="eStop">Stoppen</button>
+</div>
+<aside id="ed" hidden aria-label="Inhoud bewerken">
+<div class="top"><h3>Meer opties</h3>
+<button class="btn ghost" id="edPrev">Voorbeeld bekijken</button>
+<button class="btn" id="edSave">Opslaan als nieuw bestand</button>
+<button class="btn ghost" id="edSaveA">Opslaan als versie voor artsen</button>
+<button class="btn ghost" id="edClose">Sluiten</button>
+<p id="edMsg" role="status"></p></div>
+<p class="help">Hier voeg je casussen, kennisvragen of twijfelgevallen toe of verwijder je ze, en kies je bij een vraag het juiste antwoord (nummer). Gewone teksten pas je makkelijker rechtstreeks in de pagina aan. Klik op <b>Voorbeeld bekijken</b> om je wijzigingen te zien. Klik daarna op <b>Opslaan als nieuw bestand</b>: je browser bewaart een nieuwe versie van dit bestand met je aanpassingen. Deel dat bestand met de collega's. Klaar om te verspreiden? Kies <b>Opslaan als versie voor artsen</b>: die versie toont geen bewerkknop.<br>Opmaak: <code>**vet**</code> wordt <b>vet</b>, <code>[[tekst]]</code> wordt <span class="tbd">te bevestigen</span>. Bij lijsten staat elk punt op een eigen regel.</p>
+<div id="edForm"></div>
+</aside>
+
+<script type="application/json" id="inhoud">
+{
+ "meta": {
+  "versie": "Prototype, versie 17/12/2026",
+  "laatstAangepast": "17/12/2026 door Maaike",
+  "bron": "https://zorgpaden.github.io/E-learning_zorgpaden.html",
+  "_ts": 1797514110946,
+  "_artsen": 1
+ },
+ "start": {
+  "label": "Prototype e-learning voor artsen",
+  "titel": "Wanneer stuur je een militair naar een klinisch zorgpad?",
+  "intro": "Drie vormen voor dezelfde e-learning voor artsen. Elke vorm gebruikt dezelfde inhoud uit de Sway-pagina's en de gesprekken met de verantwoordelijken. Kies er een om te bekijken.",
+  "noot": "Inhoud en casussen zijn een eerste versie en worden nog nagekeken door de verantwoordelijken. Punten die nog vastgelegd moeten worden, staan [[zo aangeduid]].",
+  "optiesTitel": "Drie vormen om te vergelijken",
+  "opties": [
+   {
+    "titel": "A · Korte module",
+    "tekst": "Stap voor stap door wat een zorgpad is, per zorgpad de criteria en een kennischeck op het einde.",
+    "duur": "± 10 minuten · lineair"
+   },
+   {
+    "titel": "B · Verwijscheck en casussen",
+    "tekst": "De arts beantwoordt een paar vragen over een patiënt en krijgt advies. Daarna twijfelgevallen om te oefenen.",
+    "duur": "± 5 minuten · ook los te gebruiken"
+   },
+   {
+    "titel": "C · Klikbaar overzicht",
+    "tekst": "Klik op een regio van het lichaam en zie voor wie het zorgpad is, wat er tijdens de screening gebeurt en welke toestellen gebruikt worden.",
+    "duur": "± 5 minuten · verkennend"
+   }
+  ],
+  "slot": "Elke vorm eindigt met het naslagdocument voor artsen. De vormen zijn te combineren, bijvoorbeeld een korte module met de verwijscheck als afsluiter."
+ },
+ "zorgpaden": {
+  "ol": {
+   "naam": "Onderste ledematen",
+   "kort": "Loopanalyse, kracht, balans",
+   "voor": [
+    "Klachten langer dan 3 maanden",
+    "Eerst kine gevolgd zonder voldoende resultaat (belangrijkste voorwaarde)",
+    "Overbelasting, traumatische blessures (ongevallen, sprongen) of klachten die na revalidatie van een operatie blijven"
+   ],
+   "niet": [
+    "Acute klachten: eerst een (aangenomen) kine of Physio",
+    "Nog geen kine gehad voor dit probleem",
+    "Enkel één losse test gewenst (bv. alleen een loopanalyse): dat is geen zorgpad. Een therapeut kan binnen een behandeling wel een tester vragen om één test te doen."
+   ],
+   "screening": [
+    "Anamnese: ontstaan, belasting en belastbaarheid, gewicht, vroegere blessures, sportbelasting",
+    "Klinische testen op de tafel: mobiliteit, flexibiliteit, kracht van de hele keten",
+    "Functionele testen: stappen, lopen, calf raises, Y-balance, loopanalyse, isokinetische kracht (Cybex)"
+   ],
+   "toestellen": [
+    "Loopanalyse",
+    "Footscan",
+    "Cybex (isokinetisch)",
+    "Y-balance"
+   ],
+   "praktisch": "Duur ± 2 uur, in sportkledij met loopschoenen of steunzolen. Testmomenten: niet op de Sway vermeld.",
+   "extra": "De screening kijkt naar de hele keten: een stijve of net erg soepele enkel kan elders compensaties uitlokken en verklaren waarom klachten terugkomen.",
+   "naslag": {
+    "voor": "Klachten > 3 maanden; overbelasting, trauma, of klachten na revalidatie van een operatie",
+    "kine": "Verplicht, belangrijkste voorwaarde [[nog niet op de Sway]]",
+    "niet": "Acute klachten; geen voorafgaande kine",
+    "meet": "Loopanalyse, Footscan, Cybex, Y-balance",
+    "test": "Niet op de Sway",
+    "extra": "Kijkt naar de hele keten"
+   }
+  },
+  "bl": {
+   "naam": "Bovenste ledematen",
+   "kort": "TOS, schouder, elleboog, pols en hand",
+   "voor": [
+    "Aandoening of blessure aan het bovenste lidmaat sinds minstens 3 maanden",
+    "Vier deelpaden: TOS, schouder, elleboog, pols en hand",
+    "Overbelasting (opleiding, zending, overtraining), trauma of operatie in de chronische fase"
+   ],
+   "niet": [
+    "Heel acute klachten (minder dan 4 weken): eerst eerstelijnskine",
+    "Nog helemaal geen kine gehad"
+   ],
+   "screening": [
+    "Gewrichtsmobiliteit, actief en passief",
+    "Spierlengte van de grote spiergroepen",
+    "Stabiliteit en motorische controle, ook van romp, nek en bovenrug; maximale kracht en grijpkracht"
+   ],
+   "toestellen": [
+    "Humac Norm (isokinetisch)",
+    "Biometrics E-Link (grijpkracht)"
+   ],
+   "praktisch": "Duur ± 2 uur. Testen op maandag om 10u en 13u (bij lange wachttijd ook 8u).",
+   "extra": "Het criterium \"al kine gevolgd\" mag hier soepeler: wie door zendingen maar een paar sessies kreeg, kan toch komen. Schouderklachten zijn het grootste probleem op zending, maar worden te weinig doorgestuurd.",
+   "naslag": {
+    "voor": "Klachten ≥ 3 maanden; TOS, schouder, elleboog, pols en hand",
+    "kine": "Soepeler: enkele sessies (bv. door zendingen) kunnen volstaan",
+    "niet": "Acute klachten (\u003c 4 weken)",
+    "meet": "Humac Norm, Biometrics E-Link",
+    "test": "Maandag 10u en 13u (bij wachttijd ook 8u)",
+    "extra": "Schouderklachten worden te weinig doorgestuurd"
+   }
+  },
+  "lr": {
+   "naam": "Lage rug",
+   "kort": "Multidisciplinair, met infosessie",
+   "voor": [
+    "Chronische klachten (meer dan 3 maanden) of recidiverende klachten: minstens 2 episodes in het afgelopen jaar [[Sway vermeldt elders 3]]",
+    "Eerst kine in de eerste lijn, ook als dat jaren geleden was",
+    "Geen specifieke oorzaak gevonden"
+   ],
+   "niet": [
+    "Acute klachten (minder dan 4 weken)",
+    "Reumatische of neurologische aandoening, fractuur",
+    "Recente rugoperatie of zwangerschap"
+   ],
+   "screening": [
+    "Vooraf een vragenlijst via MedSurveys; eventueel gesprek met een psycholoog",
+    "Klinisch onderzoek: beweeglijkheid, flexibiliteit, spiercontrole; nood aan pijneducatie",
+    "Rompkracht met de Cybex en een uithoudingstest van rug- en buikspieren"
+   ],
+   "toestellen": [
+    "Cybex Humac Norm (romp)",
+    "Uithoudingstest",
+    "MedSurveys-vragenlijst",
+    "Psycholoog"
+   ],
+   "praktisch": "Duur ± 2 uur. Testen op dinsdag en donderdag om 8u en 10u. Infosessie lage rug en nek om de 6 weken op dinsdag [[NL en FR apart?]]. Behandeling [[12 of 15 weken]].",
+   "extra": "Een arts kan ook rechtstreeks naar de infosessie verwijzen, ook bij acute rugpijn, om te voorkomen dat de pijn chronisch wordt.",
+   "naslag": {
+    "voor": "Chronisch (> 3 maanden) of recidiverend: minstens 2 episodes in het afgelopen jaar [[te bevestigen: Sway vermeldt ook 3]]",
+    "kine": "Ja; een behandeling van jaren geleden telt ook",
+    "niet": "Acute klachten; reumatische of neurologische aandoening, fractuur; recente operatie; zwangerschap",
+    "meet": "Cybex Humac Norm (romp), uithoudingstest",
+    "test": "Dinsdag en donderdag 8u en 10u",
+    "extra": "Multidisciplinair; infosessie"
+   }
+  },
+  "nek": {
+   "naam": "Nek",
+   "kort": "Multidisciplinair, met infosessie",
+   "voor": [
+    "Chronische (meer dan 3 maanden) of recidiverende nekklachten",
+    "Voorschrift van een militaire arts of Physio",
+    "Geen specifieke oorzaak gevonden"
+   ],
+   "niet": [
+    "Reumatische of neurologische aandoening, fractuur",
+    "Recente nekoperatie of zwangerschap",
+    "Voorafgaande kine: [[niet op de Sway, te bevestigen]]"
+   ],
+   "screening": [
+    "Vooraf een vragenlijst via MedSurveys; zo nodig eerst de psycholoog",
+    "Mobiliteit, flexibiliteit, stabiliteit en motorische controle",
+    "Mobiliteit en proprioceptie met de Noraxon, maximale kracht met de MCU"
+   ],
+   "toestellen": [
+    "Noraxon (mobiliteit, proprioceptie)",
+    "MCU (kracht 360°)",
+    "MedSurveys-vragenlijst",
+    "Psycholoog"
+   ],
+   "praktisch": "Duur ± 2 uur. Testen op maandag om 8u en dinsdag om 10u. Infosessie lage rug en nek om de 6 weken op dinsdag. Behandeling [[12 of 15 weken]].",
+   "extra": "Net als lage rug multidisciplinair: psycholoog, diëtist en infosessie horen bij het traject.",
+   "naslag": {
+    "voor": "Chronisch (> 3 maanden) of recidiverend",
+    "kine": "[[te bevestigen]]",
+    "niet": "Reumatische of neurologische aandoening, fractuur; recente operatie; zwangerschap",
+    "meet": "Noraxon, MCU",
+    "test": "Maandag 8u, dinsdag 10u",
+    "extra": "Multidisciplinair; infosessie"
+   }
+  }
+ },
+ "moduleA": {
+  "label": "Optie A · korte module",
+  "titel": "Klinische zorgpaden in tien minuten",
+  "intro": "Lineaire module met hoofdstukken, voortgangsbalk en kennischeck.",
+  "stappen": [
+   "Wat is een zorgpad?",
+   "De vier zorgpaden",
+   "Wat gebeurt er?",
+   "Verwijzen",
+   "Kennischeck",
+   "Afronden"
+  ],
+  "watTitel": "Wat is een klinisch zorgpad?",
+  "watTekst": [
+   "Een uitgebreide screening van ongeveer 2 uur door de kinesitherapeuten van CPM&R in het MHKA, voor militairen met **chronische of terugkerende klachten** waarbij gewone kine onvoldoende hielp.",
+   "De screening kijkt niet alleen naar de pijnlijke plek, maar naar de hele keten: waar zit de zwakke schakel die de klachten in stand houdt?"
+  ],
+  "wel": [
+   "Langer dan 3 maanden of recidiverend",
+   "Al kine gehad, zonder voldoende resultaat",
+   "Actieve militairen en rechthebbenden"
+  ],
+  "niet": [
+   "Acute klachten (minder dan 4 weken)",
+   "Nog geen kine gehad",
+   "Eén losse test gewenst"
+  ],
+  "zorgpadenTitel": "Voor wie is welk zorgpad?",
+  "trajectTitel": "Wat gebeurt er met de patiënt?",
+  "traject": [
+   {
+    "stap": "Verwijzing",
+    "tekst": "door arts of Physio"
+   },
+   {
+    "stap": "Screening",
+    "tekst": "± 2 uur bij CPM&R"
+   },
+   {
+    "stap": "Verslag",
+    "tekst": "in Total Health"
+   },
+   {
+    "stap": "Revalidatie",
+    "tekst": "Physio of aangenomen kine"
+   },
+   {
+    "stap": "Retest",
+    "tekst": "na ± 3 maanden"
+   }
+  ],
+  "verwijzenTitel": "Hoe verwijs ik?",
+  "verwijzen": [
+   "Geef de patiënt een doorverwijzing voor het zorgpad. Twijfel je, verwijs dan naar een geneesheer-specialist via het Srt Fysio CPM&R.",
+   "De patiënt maakt zelf een afspraak op CPM&R en komt in sportkledij.",
+   "Lage rug en nek: de patiënt vult eerst een vragenlijst in via MedSurveys.",
+   "Lage rug en nek: je kan ook rechtstreeks naar de infosessie verwijzen."
+  ],
+  "verwijzenNoot": "Het team belt de patiënt soms een week vooraf om in te schatten wat echt nodig is.",
+  "kennischeckTitel": "Kennischeck",
+  "vragen": [
+   {
+    "vraag": "Een militair heeft sinds 6 weken kniepijn en kreeg nog geen kine. Wat doe je?",
+    "antwoorden": [
+     "Doorverwijzen naar het zorgpad onderste ledematen",
+     "Eerst kine in de eerste lijn of bij de Physio",
+     "Niets, afwachten"
+    ],
+    "juist": 2,
+    "uitleg": "Klachten van 6 weken zijn nog niet chronisch, en er is nog geen kine gevolgd. Het zorgpad is pas de volgende stap als kine onvoldoende helpt."
+   },
+   {
+    "vraag": "Telt recidiverende lage rugpijn (pijnvrije maanden tussen episodes) mee voor het zorgpad lage rug?",
+    "antwoorden": [
+     "Ja, vanaf minstens 2 episodes in het afgelopen jaar",
+     "Nee, enkel dagelijkse pijn telt",
+     "Alleen als de pijn langer dan 1 jaar bestaat"
+    ],
+    "juist": 1,
+    "uitleg": "Ook recidiverende rugpijn telt. Het exacte aantal episodes moet nog bevestigd worden: de Sway noemt zowel 2 als 3."
+   },
+   {
+    "vraag": "Wat krijgt de patiënt na de screening van ± 2 uur?",
+    "antwoorden": [
+     "Een operatievoorstel",
+     "Een verslag met werkpunten en een gericht revalidatietraject, met retest",
+     "Alleen een diagnose"
+    ],
+    "juist": 2,
+    "uitleg": "Het verslag gaat naar het medisch dossier (Total Health); de revalidatie volgt bij de Physio van de eenheid of een aangenomen kine, met een retest."
+   }
+  ],
+  "afrondenTitel": "Klaar",
+  "afrondenTekst": "Bewaar het naslagdocument voor artsen: per zorgpad de criteria, contra-indicaties en praktische info op één plaats. Wil je oefenen met twijfelgevallen? Probeer de verwijscheck en casussen."
+ },
+ "verwijscheck": {
+  "label": "Optie B · verwijscheck en casussen",
+  "titel": "Moet deze patiënt naar een zorgpad?",
+  "intro": "Links een beslisboom die de arts ook in de praktijk kan gebruiken. Rechts twijfelgevallen om te oefenen.",
+  "boomTitel": "Verwijscheck",
+  "vragen": {
+   "start": {
+    "vraag": "Over welke regio gaat het?",
+    "uitleg": "",
+    "antwoorden": [
+     {
+      "tekst": "Onderste ledematen",
+      "_naar": "dur:ol"
+     },
+     {
+      "tekst": "Bovenste ledematen",
+      "_naar": "dur:bl"
+     },
+     {
+      "tekst": "Lage rug",
+      "_naar": "dur:lr"
+     },
+     {
+      "tekst": "Nek",
+      "_naar": "dur:nek"
+     }
+    ]
+   },
+   "dur": {
+    "vraag": "Hoelang bestaan de klachten?",
+    "uitleg": "",
+    "antwoorden": [
+     {
+      "tekst": "Minder dan 4 weken (acuut)",
+      "_naar": "R:acuut"
+     },
+     {
+      "tekst": "4 weken tot 3 maanden",
+      "_naar": "R:subacuut"
+     },
+     {
+      "tekst": "Langer dan 3 maanden",
+      "_naar": "oorz"
+     },
+     {
+      "tekst": "Recidiverend, met pijnvrije periodes",
+      "_naar": "rec"
+     }
+    ]
+   },
+   "rec": {
+    "vraag": "Hoeveel episodes in het afgelopen jaar?",
+    "uitleg": "",
+    "antwoorden": [
+     {
+      "tekst": "Eén",
+      "_naar": "R:een"
+     },
+     {
+      "tekst": "Twee of meer",
+      "_naar": "oorz"
+     }
+    ]
+   },
+   "oorz": {
+    "vraag": "Is er een specifieke oorzaak of tegenindicatie?",
+    "uitleg": "Reumatische of neurologische aandoening, fractuur, recente operatie aan deze regio, zwangerschap.",
+    "antwoorden": [
+     {
+      "tekst": "Ja",
+      "_naar": "R:oorzaak"
+     },
+     {
+      "tekst": "Nee",
+      "_naar": "kine"
+     }
+    ]
+   },
+   "kine": {
+    "vraag": "Heeft de patiënt al kine gevolgd voor deze klachten?",
+    "uitleg": "",
+    "antwoorden": [
+     {
+      "tekst": "Ja, zonder voldoende resultaat",
+      "_naar": "losse"
+     },
+     {
+      "tekst": "Ja, maar heel beperkt (bv. 2–3 sessies door een zending)",
+      "_naar": "beperkt"
+     },
+     {
+      "tekst": "Nee, nog geen kine",
+      "_naar": "R:geenkine"
+     }
+    ]
+   },
+   "losse": {
+    "vraag": "Wat wil je eigenlijk laten onderzoeken?",
+    "uitleg": "",
+    "antwoorden": [
+     {
+      "tekst": "Een volledig beeld van de klachten",
+      "_naar": "R:ok"
+     },
+     {
+      "tekst": "Eén specifieke test (bv. alleen een loopanalyse)",
+      "_naar": "R:los"
+     }
+    ]
+   }
+  },
+  "uitkomsten": {
+   "acuut": {
+    "titel": "Eerst kine in de eerste lijn",
+    "tekst": "Acute klachten laten zich nog niet goed testen. Start met een (aangenomen) kine of de Physio van de eenheid. Blijven de klachten, dan is het zorgpad de volgende stap.",
+    "_stop": 1,
+    "_info": 1
+   },
+   "subacuut": {
+    "titel": "Eerst kine, later opnieuw bekijken",
+    "tekst": "De klachten zijn nog niet chronisch. Laat de patiënt kine volgen; bij onvoldoende resultaat na 3 maanden kan het zorgpad volgen.",
+    "_stop": 1,
+    "_info": 1
+   },
+   "een": {
+    "titel": "Nog geen zorgpad",
+    "tekst": "Eén episode is (nog) niet recidiverend. Behandel in de eerste lijn.",
+    "_stop": 1,
+    "_info": 1
+   },
+   "oorzaak": {
+    "titel": "Zorgpad niet aangewezen",
+    "tekst": "Bij een specifieke oorzaak of tegenindicatie is het zorgpad niet de juiste route. De patiënt kan wel bij de artsen en kinesitherapeuten terecht voor behandeling.",
+    "_stop": 1,
+    "_info": 0
+   },
+   "geenkine": {
+    "titel": "Eerst kine in de eerste lijn",
+    "tekst": "Het zorgpad is bedoeld voor wie al kine kreeg zonder voldoende resultaat. Anders blijkt na de screening vaak dat eerst gewone kine nodig is, en zit iemand anders langer op de wachtlijst.",
+    "_stop": 1,
+    "_info": 1
+   },
+   "los": {
+    "titel": "Geen zorgpad",
+    "tekst": "Het zorgpad is een volledige screening van ongeveer 2 uur. Een losse test wordt niet apart gepland; een therapeut kan binnen een behandeling wel een tester vragen om één test te doen.",
+    "_stop": 1,
+    "_info": 0
+   },
+   "ok": {
+    "titel": "Doorverwijzen naar het zorgpad",
+    "tekst": "De patiënt voldoet aan de criteria.",
+    "_stop": 0,
+    "_info": 0
+   }
+  },
+  "beperktJa": {
+   "titel": "Doorverwijzen kan",
+   "tekst": "Bij de bovenste ledematen mag dit criterium soepeler: wie door zendingen maar een paar sessies kreeg, kan toch komen."
+  },
+  "beperktNee": {
+   "titel": "Liefst eerst meer kine",
+   "tekst": "Voor dit zorgpad is voldoende voorafgaande kine een belangrijke voorwaarde. Bij twijfel: neem contact op met CPM&R."
+  },
+  "beperktNek": "Voorwaarde voorafgaande kine bij nek: [[te bevestigen]]",
+  "zoVerwijs": "Zo verwijs je:",
+  "vragenlijst": "De patiënt vult vooraf een vragenlijst in via MedSurveys.",
+  "tipInfosessie": "**Tip:** je kan wel al rechtstreeks naar de infosessie lage rug en nek verwijzen."
+ },
+ "casussen": {
+  "titel": "Twijfelgevallen",
+  "noot": "Voorbeeldcasussen op basis van de gesprekken, nog te valideren.",
+  "keuzes": [
+   "Doorverwijzen naar het zorgpad",
+   "Eerst kine in de eerste lijn",
+   "Infosessie lage rug en nek",
+   "Zorgpad niet aangewezen"
+  ],
+  "lijst": [
+   {
+    "wie": "Para, 26 jaar",
+    "tekst": "Schouderpijn rechts sinds 5 maanden, erger bij optrekken en push-ups. Door twee zendingen kreeg hij maar 3 kinesessies.",
+    "juist": 1,
+    "uitleg": "Bij de bovenste ledematen mag het criterium soepeler: de klachten zijn chronisch en de beperkte kine komt door de zendingen."
+   },
+   {
+    "wie": "Infanterist, 34 jaar",
+    "tekst": "Twee episodes lage rugpijn in het afgelopen jaar, met maanden pijnvrij ertussen. Kreeg 2 jaar geleden kine voor dezelfde klachten.",
+    "juist": 1,
+    "uitleg": "Recidiverende rugpijn telt, en een behandeling van jaren geleden telt ook als voorafgaande kine. (Aantal episodes nog te bevestigen.)"
+   },
+   {
+    "wie": "Loper, 29 jaar",
+    "tekst": "Shin splints links sinds 6 maanden. Tien sessies kine, zonder blijvend resultaat. Klachten komen terug bij elke opbouw.",
+    "juist": 1,
+    "uitleg": "Chronisch, kine geprobeerd: de screening van de hele keten kan zoeken waarom de klachten blijven terugkomen."
+   },
+   {
+    "wie": "Militair, 22 jaar",
+    "tekst": "Enkelverstuiking twee weken geleden tijdens een oefening. Nog geen behandeling gehad.",
+    "juist": 2,
+    "uitleg": "Acute klachten: eerst een (aangenomen) kine of de Physio. Vaak volstaat dat."
+   },
+   {
+    "wie": "Bediende, 41 jaar",
+    "tekst": "Lage rugpijn sinds 10 dagen, voor het eerst. Is bang dat het chronisch wordt, zoals bij een collega.",
+    "juist": 3,
+    "uitleg": "Geen zorgpad, maar de infosessie staat ook open voor acute rugpijn, net om chronische pijn te voorkomen. Combineer met eerstelijnskine."
+   },
+   {
+    "wie": "Onderofficier, 45 jaar",
+    "tekst": "Nekpijn na een nekoperatie twee maanden geleden.",
+    "juist": 4,
+    "uitleg": "Na een recente operatie aan de nek is het zorgpad niet aangewezen. De patiënt kan wel bij de artsen en kinesitherapeuten terecht."
+   },
+   {
+    "wie": "Sporter, 31 jaar",
+    "tekst": "Geen klachten. De arts wil een loopanalyse voor advies over loopschoenen.",
+    "juist": 4,
+    "uitleg": "Het zorgpad is een volledige screening voor chronische klachten, geen losse test."
+   }
+  ],
+  "slot": "Dit deel kan ook als aparte link na de e-learning."
+ },
+ "overzicht": {
+  "label": "Optie C · klikbaar overzicht",
+  "titel": "Klik op een regio",
+  "intro": "Verkennend: de arts kiest zelf wat hij wil weten. Foto's van het testlab of korte video's zouden hier de schets kunnen vervangen.",
+  "trajectVooraf": "Doorverwijzing door arts of Physio; het team belt soms een week vooraf",
+  "trajectVoorafRugNek": "Doorverwijzing, vragenlijst via MedSurveys, eventueel gesprek met de psycholoog",
+  "trajectVerslag": "Algemene conclusie, behandelprioriteiten en testscores, in Total Health",
+  "trajectRevalidatie": "Bij de Physio van de eenheid of een aangenomen kine",
+  "trajectRetest": "Na de behandeling; de tester bepaalt het moment"
+ },
+ "naslag": {
+  "titel": "Klinische zorgpaden: naslagdocument",
+  "noot": "Eerste versie, op basis van de Sway-pagina's van PHYSIO@DEF en de gesprekken met de verantwoordelijken. Punten gemarkeerd als [[te bevestigen]] moeten nog vastgelegd worden voor dit document verspreid wordt.",
+  "kort": "Een klinisch zorgpad is een uitgebreide screening van ongeveer 2 uur door de kinesitherapeuten van CPM&R in het MHKA. Ze is bedoeld voor militairen (en rechthebbenden) met **chronische of recidiverende klachten** waarbij gewone kinesitherapie onvoldoende hielp. De screening bekijkt de hele keten, niet alleen de pijnlijke plek.",
+  "wel": [
+   "de klachten langer dan 3 maanden bestaan, of terugkeren;",
+   "de patiënt al kine kreeg voor deze klachten, zonder voldoende resultaat;",
+   "er geen specifieke oorzaak is die een andere aanpak vraagt."
+  ],
+  "niet": [
+   "acute klachten (minder dan 4 weken): eerst een (aangenomen) kine of de Physio;",
+   "een patiënt die nog geen kine kreeg voor dit probleem;",
+   "de vraag naar één losse test (bv. alleen een loopanalyse)."
+  ],
+  "traject": [
+   {
+    "stap": "1. Verwijzing",
+    "tekst": "Doorverwijzing door een militaire arts (of Physio). Twijfel? Verwijs naar een geneesheer-specialist via het Srt Fysio CPM&R."
+   },
+   {
+    "stap": "2. Vooraf",
+    "tekst": "Lage rug en nek: vragenlijst via MedSurveys, eventueel gesprek met de psycholoog. Het team belt de patiënt soms een week vooraf."
+   },
+   {
+    "stap": "3. Screening",
+    "tekst": "Ongeveer 2 uur, in sportkledij: anamnese, klinische testen en functionele testen met meetsystemen."
+   },
+   {
+    "stap": "4. Verslag",
+    "tekst": "Algemene conclusie, behandelprioriteiten en testscores, in het medisch dossier (Total Health)."
+   },
+   {
+    "stap": "5. Revalidatie",
+    "tekst": "Bij de Physio van de eenheid of een aangenomen civiele kine (verslag opvragen)."
+   },
+   {
+    "stap": "6. Retest",
+    "tekst": "Na de behandeling. De tester bepaalt het moment (bv. na 6 weken, 3 of 6 maanden)."
+   }
+  ],
+  "infosessie": [
+   "Om de 6 weken op een dinsdag in het MHKA, groepen van maximaal 15 personen [[te bevestigen: aparte sessie NL en FR, of enkel NL]].",
+   "Hoe de rug werkt, ergonomie, pijneducatie en het belang van bewegen; een psychologe en een diëtiste komen spreken.",
+   "Een arts kan **rechtstreeks** naar de infosessie verwijzen via het verwijsformulier, ook bij acute rugpijn."
+  ],
+  "praktisch": [
+   "**Afspraak met geneesheer-specialist:** Srt Fysio CPM&R, MHKA. [[contactgegevens: verwijzen naar intern kanaal, nog te bepalen]]",
+   "**Testen:** CPM&R, MHKA. Met de doorverwijzing, in sportkledij (kleedkamers en douches aanwezig). [[contactgegevens: verwijzen naar intern kanaal, nog te bepalen]]",
+   "**Vragenlijst lage rug en nek:** medsurveys.med.mil.be (via de portal; thuis met VPN).",
+   "**Duur behandeling lage rug en nek:** [[ongeveer 12 of ten minste 15 weken]]."
+  ],
+  "twijfel": [
+   {
+    "situatie": "Schouderklachten > 3 maanden, maar door zendingen maar 3 kinesessies",
+    "advies": "Doorverwijzen kan (bovenste ledematen)"
+   },
+   {
+    "situatie": "Twee episodes lage rugpijn dit jaar, kine 2 jaar geleden",
+    "advies": "Doorverwijzen (recidiverend; vroegere kine telt)"
+   },
+   {
+    "situatie": "Acute rugpijn, patiënt bang voor chronische pijn",
+    "advies": "Eerstelijnskine en eventueel de infosessie"
+   },
+   {
+    "situatie": "Enkel een loopanalyse gewenst, geen chronische klachten",
+    "advies": "Geen zorgpad; binnen een behandeling kan een therapeut wel één test laten doen"
+   },
+   {
+    "situatie": "Recente operatie aan de rug of de nek",
+    "advies": "Zorgpad (nog) niet aangewezen"
+   }
+  ]
+ },
+ "footer": "Praktisch voor alle zorgpaden: afspraak via een militaire arts in de eenheid (CMR) of via een geneesheer-specialist in het MHKA, Srt Fysio CPM&R. Testen op CPM&R in het MHKA. Bron: Sway-pagina's PHYSIO@DEF en gesprekken met de verantwoordelijken."
+}
+</script>
+<script>
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+let D=JSON.parse(document.getElementById('inhoud').textContent);
+const KEYS=['ol','bl','lr','nek'];
+let EDIT=false,ONL='';
+const hideBtn=!!(D.meta&&D.meta._artsen)&&location.hash!=='#bewerken';
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const f=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[(.+?)\]\]/g,'<span class="tbd">$1</span>').replace(/\n/g,'<br>');
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],D);
+/* T = bewerkbare tekst met pad; L = bewerkbare lijstitems */
+const T=(p,tag='span',attr='')=>`<${tag} data-e="${p}"${attr}>${f(get(p))}</${tag}>`;
+const L=p=>(get(p)||[]).map((x,i)=>`<li data-e="${p}.${i}">${f(x)}</li>`).join('');
+const P=k=>D.zorgpaden[k];
+const zp=k=>'zorgpaden.'+k;
+
+/* ---------- routing ---------- */
+const views=[...document.querySelectorAll('.view')];
+function route(){const h=(location.hash||'#start').slice(1);const v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.hidden=x!==v);document.querySelectorAll('nav.top a[data-v]').forEach(a=>{if(a.dataset.v===v.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});requestAnimationFrame(()=>window.scrollTo(0,0))}
+addEventListener('hashchange',route);
+
+/* ---------- vaste teksten ---------- */
+function renderStatic(){
+ document.querySelectorAll('[data-t]').forEach(el=>{el.dataset.e=el.dataset.t;el.innerHTML=f(get(el.dataset.t))});
+ document.getElementById('sPaths').innerHTML=KEYS.map(k=>`<div>${T(zp(k)+'.naam')}${T(zp(k)+'.kort','small')}</div>`).join('');
+ const ids=['optie-a','optie-b','optie-c'];
+ document.getElementById('sOpts').innerHTML=D.start.opties.map((o,i)=>`<a class="opt" href="#${ids[i]||'start'}">${T('start.opties.'+i+'.titel','b')}${T('start.opties.'+i+'.tekst')}${T('start.opties.'+i+'.duur','em')}</a>`).join('');
+ document.getElementById('fMeta').innerHTML=`${T('meta.versie')} · laatst aangepast: ${T('meta.laatstAangepast')}<span id="onl">${ONL?' · '+ONL:''}</span>`;
+}
+
+/* ---------- optie A ---------- */
+const A={step:0,path:'ol',ans:{},seen:new Set(['ol'])};
+function aRender(){
+ const M=D.moduleA,ST=M.stappen,s=Math.min(A.step,ST.length-1),k=A.path,p=P(k),z=zp(k);
+ document.getElementById('aBar').style.width=((s+1)/ST.length*100)+'%';
+ document.getElementById('aSteps').innerHTML=ST.map((t,i)=>EDIT?`<li><button class="${i===s?'':'done'}" style="cursor:text" ${i===s?'aria-current="step"':''} tabindex="-1">${i+1}. ${T('moduleA.stappen.'+i)}</button></li>`:`<li><button data-s="${i}" ${i===s?'aria-current="step"':''} class="${i<s?'done':''}">${i+1}. ${f(t)}</button></li>`).join('');
+ if(s===1)A.seen.add(k);
+ const chips=`<div class="chips">${KEYS.map(q=>`<button data-p="${q}" aria-pressed="${q===k}">${s===1&&A.seen.has(q)&&q!==k?'✓ ':''}${f(P(q).naam)}</button>`).join('')}</div>`;
+ const ki=KEYS.indexOf(k);
+ let h='';
+ if(s===0)h=`${T('moduleA.watTitel','h3',' style="font-size:24px"')}${M.watTekst.map((t,i)=>T('moduleA.watTekst.'+i,'p')).join('')}<div class="two"><div class="box yes"><h3>Wel</h3><ul>${L('moduleA.wel')}</ul></div><div class="box no"><h3>Niet</h3><ul>${L('moduleA.niet')}</ul></div></div>`;
+ if(s===1)h=`${T('moduleA.zorgpadenTitel','h3',' style="font-size:24px"')}<p style="color:var(--soft);font-size:15px;margin:0 0 8px">Zorgpad ${ki+1} van ${KEYS.length}</p>${chips}<div class="two"><div class="box yes"><h3>Voor wie</h3><ul>${L(z+'.voor')}</ul></div><div class="box no"><h3>Niet aangewezen</h3><ul>${L(z+'.niet')}</ul></div></div>${T(z+'.extra','p',' style="margin-top:16px"')}`;
+ if(s===2)h=`${T('moduleA.trajectTitel','h3',' style="font-size:24px"')}<div class="flow">${M.traject.map((x,i)=>`<div>${T('moduleA.traject.'+i+'.stap','b')}${T('moduleA.traject.'+i+'.tekst')}</div>`).join('')}</div>${chips}<div class="box"><h3>${f(p.naam)}: de screening</h3><ul>${L(z+'.screening')}</ul></div>`;
+ if(s===3)h=`${T('moduleA.verwijzenTitel','h3',' style="font-size:24px"')}<ol>${L('moduleA.verwijzen')}</ol>${T('moduleA.verwijzenNoot','p')}`;
+ if(s===4)h=`${T('moduleA.kennischeckTitel','h3',' style="font-size:24px"')}`+M.vragen.map((q,i)=>{const a=EDIT?((+q.juist||1)-1):A.ans[i],c=(+q.juist||1)-1,qp='moduleA.vragen.'+i;return `<div class="q"><p>${i+1}. ${T(qp+'.vraag')}</p><div class="ans">${q.antwoorden.map((o,j)=>(EDIT?`<div class="ansd ${j===c?'right':''}">${T(qp+'.antwoorden.'+j)}</div>`:`<button data-q="${i}" data-o="${j}" class="${a===undefined?'':j===c?'right':j===a?'wrong':''}">${f(o)}</button>`)).join('')}</div>${a===undefined?'':`<p class="fb"><b style="color:${a===c?'var(--ok)':'var(--no)'}">${a===c?'Juist.':'Niet helemaal.'}</b> ${T(qp+'.uitleg')}</p>`}</div>`}).join('');
+ if(s===5){const n=M.vragen.filter((q,i)=>A.ans[i]===(+q.juist||1)-1).length;h=`${T('moduleA.afrondenTitel','h3',' style="font-size:24px"')}<p>Je had ${n} van de ${M.vragen.length} vragen juist.</p>${T('moduleA.afrondenTekst','p')}<p><a href="#naslag" style="color:var(--teal)">Naar het naslagdocument</a> · <a href="#optie-b" style="color:var(--teal)">Naar de verwijscheck</a></p>`}
+ h+=`<div class="nav2"><button class="btn ghost" data-nav="-1" ${s===0?'disabled':''}>Vorige</button>${s<ST.length-1?`<button class="btn" data-nav="1">${s===1&&ki<KEYS.length-1?'Volgend zorgpad: '+esc(P(KEYS[ki+1]).naam.toLowerCase()):'Volgende'}</button>`:''}</div>`;
+ document.getElementById('aPanel').innerHTML=h;
+}
+document.getElementById('optie-a').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=D.moduleA.stappen.length;
+ if(b.dataset.s)A.step=+b.dataset.s;else if(b.dataset.nav){const d=+b.dataset.nav,ki=KEYS.indexOf(A.path);
+  if(A.step===1&&d>0&&ki<KEYS.length-1)A.path=KEYS[ki+1];
+  else if(A.step===1&&d<0&&ki>0)A.path=KEYS[ki-1];
+  else{A.step=Math.max(0,Math.min(n-1,A.step+d));if(A.step===1)A.path=d>0?KEYS[0]:KEYS[KEYS.length-1];if(A.step===2&&d>0)A.path=KEYS[0]}
+  window.scrollTo(0,document.getElementById('aPanel').getBoundingClientRect().top+scrollY-90)}else if(b.dataset.p)A.path=b.dataset.p;else if(b.dataset.q!==undefined){if(EDIT)return;if(A.ans[b.dataset.q]===undefined)A.ans[b.dataset.q]=+b.dataset.o}else return;aRender();markEditable()});
+
+/* ---------- optie B: beslisboom ---------- */
+const B={path:[],reg:null};
+const NODES={start:'Regio',dur:'Duur van de klachten',rec:'Aantal episodes',oorz:'Specifieke oorzaak',kine:'Eerdere kine',losse:'Wat onderzoeken (onderste ledematen)'};
+const OUTS={acuut:'Acute klachten',subacuut:'4 weken tot 3 maanden',een:'Eén episode',oorzaak:'Specifieke oorzaak',geenkine:'Nog geen kine',los:'Losse test',ok:'Doorverwijzen'};
+function bRender(){
+ const V=D.verwijscheck;
+ if(EDIT){
+  document.getElementById('bCrumbs').innerHTML='<span>Bewerkmodus: alle vragen en uitkomsten onder elkaar</span>';
+  let h=Object.keys(V.vragen).map(k=>{const n=V.vragen[k],vp='verwijscheck.vragen.'+k;return `<div class="result" style="margin-bottom:10px"><p class="who" style="font-size:13px;color:var(--soft);margin:0 0 4px">Vraag · ${NODES[k]||k}</p>${T(vp+'.vraag','p',' style="font-weight:600"')}${T(vp+'.uitleg','p',' style="color:var(--soft);font-size:15px"')}<ul>${n.antwoorden.map((o,i)=>T(vp+'.antwoorden.'+i+'.tekst','li')).join('')}</ul></div>`}).join('');
+  h+=Object.keys(V.uitkomsten).map(k=>{const r=V.uitkomsten[k],up='verwijscheck.uitkomsten.'+k;return `<div class="result ${r._stop?'stop':''}" style="margin-bottom:10px"><p style="font-size:13px;color:var(--soft);margin:0 0 4px">Uitkomst · ${OUTS[k]||k}</p>${T(up+'.titel','h3')}${T(up+'.tekst','p')}</div>`}).join('');
+  h+=['beperktJa','beperktNee'].map(k=>`<div class="result" style="margin-bottom:10px"><p style="font-size:13px;color:var(--soft);margin:0 0 4px">Uitkomst · beperkte kine (${k==='beperktJa'?'bovenste ledematen':'andere zorgpaden'})</p>${T('verwijscheck.'+k+'.titel','h3')}${T('verwijscheck.'+k+'.tekst','p')}</div>`).join('');
+  h+=`<div class="result" style="margin-bottom:10px"><p style="font-size:13px;color:var(--soft);margin:0 0 4px">Vaste zinnen</p>${T('verwijscheck.beperktNek','p')}${T('verwijscheck.zoVerwijs','p')}${T('verwijscheck.vragenlijst','p')}${T('verwijscheck.tipInfosessie','p')}</div>`;
+  document.getElementById('bTree').innerHTML=h;return;
+ }
+ const last=B.path[B.path.length-1],node=(last&&last.next)||'start';
+ document.getElementById('bCrumbs').innerHTML=B.path.length?B.path.map(x=>`<span>${f(x.label)}</span>`).join(''):'<span>Beantwoord de vragen</span>';
+ let h='';const p=B.reg?P(B.reg):null,rn=['lr','nek'].includes(B.reg);
+ if(node.startsWith('R:')){const r=V.uitkomsten[node.slice(2)];
+  h=`<div class="result ${r._stop?'stop':''}"><h3>${f(r.titel)}</h3><p>${f(r.tekst)}</p>${!r._stop?`<p><b>${f(V.zoVerwijs)}</b> doorverwijzing voor het zorgpad ${f(p.naam.toLowerCase())}. ${f(p.praktisch)}</p>${rn?`<p>${f(V.vragenlijst)}</p>`:''}`:''}${r._info&&rn?`<p>${f(V.tipInfosessie)}</p>`:''}</div>`;
+ }else if(node==='beperkt'){const ok=B.reg==='bl',r=ok?V.beperktJa:V.beperktNee;
+  h=`<div class="result ${ok?'':'stop'}"><h3>${f(r.titel)}</h3><p>${f(r.tekst)}</p>${B.reg==='nek'?`<p>${f(V.beperktNek)}</p>`:''}</div>`;
+ }else{const n=V.vragen[node];
+  h=`<p style="font-weight:600;font-size:19px">${f(n.vraag)}</p>${n.uitleg?`<p style="color:var(--soft);font-size:15px">${f(n.uitleg)}</p>`:''}<div class="ans">${n.antwoorden.map((o,i)=>`<button data-b="${i}">${f(o.tekst)}</button>`).join('')}</div>`}
+ if(B.path.length)h+=`<div class="nav2"><button class="btn ghost" data-bb="back">Vorige vraag</button><button class="btn ghost" data-bb="reset">Opnieuw</button></div>`;
+ document.getElementById('bTree').innerHTML=h;
+}
+document.getElementById('bTree').addEventListener('click',e=>{if(EDIT)return;const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bb==='back'){B.path.pop();if(!B.path.length)B.reg=null}else if(b.dataset.bb==='reset'){B.path=[];B.reg=null}
+ else{const last=B.path[B.path.length-1],node=(last&&last.next)||'start',o=D.verwijscheck.vragen[node].antwoorden[+b.dataset.b];let next=o._naar;
+  if(next.startsWith('dur:')){B.reg=next.slice(4);next='dur'}
+  if(next==='losse'&&B.reg!=='ol')next='R:ok';
+  B.path.push({label:o.tekst,next})}
+ bRender()});
+
+/* ---------- optie B: casussen ---------- */
+const C={i:0,ans:{}};
+function cRender(){
+ const K=D.casussen,Lc=K.lijst,n=Object.keys(C.ans).length,ok=Object.entries(C.ans).filter(([i,a])=>Lc[i]&&(+Lc[i].juist||1)-1===a).length;
+ document.getElementById('bScore').textContent=n&&!EDIT?`${ok} / ${n} juist`:'';
+ const box=document.getElementById('bCase');
+ if(EDIT){
+  box.innerHTML=`<div class="case" style="margin-bottom:10px"><p class="who">Antwoordmogelijkheden (voor alle casussen)</p><ul>${L('casussen.keuzes')}</ul></div>`+Lc.map((k,i)=>{const cp='casussen.lijst.'+i,c=(+k.juist||1)-1;return `<div class="case" style="margin-bottom:10px"><p class="who">Casus ${i+1} · ${T(cp+'.wie')}</p>${T(cp+'.tekst','p',' style="font-size:18px"')}<p class="fb"><b style="color:var(--ok)">Juist antwoord: ${f(K.keuzes[c]||'')}.</b> ${T(cp+'.uitleg')}</p></div>`}).join('')+`<div class="case">${T('casussen.slot','p')}</div>`;
+  return;
+ }
+ if(C.i>=Lc.length){box.innerHTML=`<div class="case"><h3>Klaar</h3><p>Je had ${ok} van de ${Lc.length} casussen juist.</p><p>${f(K.slot)}</p><button class="btn" data-c="restart">Opnieuw</button></div>`;return}
+ const k=Lc[C.i],a=C.ans[C.i],c=(+k.juist||1)-1;
+ box.innerHTML=`<div class="case"><p class="who">Casus ${C.i+1} van ${Lc.length} · ${f(k.wie)}</p><p style="font-size:18px">${f(k.tekst)}</p><div class="ans">${K.keuzes.map((o,j)=>`<button data-c="${j}" class="${a===undefined?'':j===c?'right':j===a?'wrong':''}">${f(o)}</button>`).join('')}</div>${a===undefined?'':`<p class="fb"><b style="color:${a===c?'var(--ok)':'var(--no)'}">${a===c?'Juist.':'Niet helemaal.'}</b> ${f(k.uitleg)}</p><div class="nav2"><span></span><button class="btn" data-c="next">Volgende casus</button></div>`}</div>`;
+}
+document.getElementById('bCase').addEventListener('click',e=>{if(EDIT)return;const b=e.target.closest('button');if(!b)return;const v=b.dataset.c;
+ if(v==='next')C.i++;else if(v==='restart'){C.i=0;C.ans={}}else if(C.ans[C.i]===undefined)C.ans[C.i]=+v;cRender()});
+
+/* ---------- optie C ---------- */
+let cSel='bl';
+function cRender2(){
+ document.querySelectorAll('#body .reg').forEach(r=>r.classList.toggle('on',r.dataset.p===cSel));
+ const p=P(cSel),z=zp(cSel),rn=['lr','nek'].includes(cSel);
+ const tl=[['Vooraf',rn?'overzicht.trajectVoorafRugNek':'overzicht.trajectVooraf'],['Screening',null],['Verslag','overzicht.trajectVerslag'],['Revalidatie','overzicht.trajectRevalidatie'],['Retest','overzicht.trajectRetest']];
+ document.getElementById('cPanel').innerHTML=`${T(z+'.naam','h3',' style="font-size:26px"')}${T(z+'.extra','p')}<div class="two"><div class="box yes"><h3>Voor wie</h3><ul>${L(z+'.voor')}</ul></div><div class="box no"><h3>Niet aangewezen</h3><ul>${L(z+'.niet')}</ul></div></div><h3 style="margin-top:20px">Het traject</h3><div class="tl">${tl.map(x=>`<div><b>${x[0]}</b>${x[1]?T(x[1]):`<ul style="margin:0;padding-left:18px">${L(z+'.screening')}</ul>`}</div>`).join('')}</div><h3>Meetsystemen</h3><div class="tools">${p.toestellen.map((t,i)=>T(z+'.toestellen.'+i)).join('')}</div>${T(z+'.praktisch','p',' style="font-size:15px;color:var(--soft)"')}<p><a href="#naslag" style="color:var(--teal)">Naar het naslagdocument</a></p>`;
+}
+const body=document.getElementById('body');
+body.addEventListener('click',e=>{const r=e.target.closest('.reg');if(r){cSel=r.dataset.p;cRender2();markEditable()}});
+body.addEventListener('keydown',e=>{const r=e.target.closest('.reg');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cSel=r.dataset.p;cRender2();markEditable()}});
+
+/* ---------- naslag ---------- */
+function nRender(){
+ const N=D.naslag,rows=[['Voor wie','voor'],['Voorafgaande kine','kine'],['Niet aangewezen','niet'],['Meetsystemen','meet'],['Testmomenten','test'],['Extra','extra']];
+ document.getElementById('nBody').innerHTML=`<h2>In het kort</h2>${T('naslag.kort','p')}<div class="two"><div class="box yes"><h3>Stuur door als</h3><ul>${L('naslag.wel')}</ul></div><div class="box no"><h3>Stuur (nog) niet door bij</h3><ul>${L('naslag.niet')}</ul></div></div>
+ <h2>Het traject</h2><div style="overflow-x:auto"><table><tr><th>Stap</th><th>Wat gebeurt er</th></tr>${N.traject.map((r,i)=>`<tr>${T('naslag.traject.'+i+'.stap','td')}${T('naslag.traject.'+i+'.tekst','td')}</tr>`).join('')}</table></div>
+ <h2>Per zorgpad</h2><div style="overflow-x:auto"><table><tr><th></th>${KEYS.map(k=>`<th>${f(P(k).naam)}</th>`).join('')}</tr>${rows.map(r=>`<tr><th>${r[0]}</th>${KEYS.map(k=>T(zp(k)+'.naslag.'+r[1],'td')).join('')}</tr>`).join('')}</table></div>
+ <h2>Infosessie lage rug en nek</h2><ul>${L('naslag.infosessie')}</ul>
+ <h2>Praktisch</h2><ul>${L('naslag.praktisch')}</ul>
+ <h2>Twijfelgevallen</h2><div style="overflow-x:auto"><table><tr><th>Situatie</th><th>Advies</th></tr>${N.twijfel.map((r,i)=>`<tr>${T('naslag.twijfel.'+i+'.situatie','td')}${T('naslag.twijfel.'+i+'.advies','td')}</tr>`).join('')}</table></div>`;
+}
+document.getElementById('printbtn').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+function renderAll(){
+ try{renderStatic()}catch(e){console.error(e)}
+ for(const fn of [aRender,bRender,cRender,cRender2,nRender]){try{fn()}catch(e){console.error(e)}}
+ markEditable();
+}
+
+/* ---------- bewerken in de pagina ---------- */
+function setPath(p,v){const ks=p.split('.');let o=D;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=v}
+function toMarkup(el){let s='';el.childNodes.forEach(n=>{if(n.nodeType===3)s+=n.nodeValue;else if(n.nodeType===1){const t=n.tagName;
+ if(t==='BR')s+='\n';else if(t==='B'||t==='STRONG')s+='**'+toMarkup(n)+'**';else if(t==='SPAN'&&n.classList.contains('tbd'))s+='[['+toMarkup(n)+']]';else if(t==='DIV'||t==='P')s+='\n'+toMarkup(n);else s+=toMarkup(n)}});
+ return s.replace(/\u00a0/g,' ')}
+function markEditable(){document.querySelectorAll('[data-e]').forEach(el=>{if(EDIT){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true')}else el.removeAttribute('contenteditable')})}
+document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-e]');if(!EDIT||!el)return;
+ const v=toMarkup(el).replace(/\*\*\*\*/g,'').trim();const old=get(el.dataset.e);if(v!==old){snap(el.dataset.e);setPath(el.dataset.e,v);dirty=true;eMsg('Aangepast. Vergeet niet op te slaan.')}});
+document.addEventListener('click',e=>{if(EDIT&&e.target.closest('[data-e]')){e.stopPropagation();if(e.target.closest('a'))e.preventDefault()}},true);
+document.addEventListener('keydown',e=>{if(EDIT&&e.target.closest&&e.target.closest('[data-e]')&&(e.key===' '||e.key==='Enter'))e.stopPropagation()},true);
+document.addEventListener('paste',e=>{if(EDIT&&e.target.closest&&e.target.closest('[data-e]')){e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)}});
+let dirty=false;
+const bar=document.getElementById('eBar'),eMsgEl=document.getElementById('eMsg');
+const eMsg=t=>{eMsgEl.textContent=t};
+function setEdit(on){EDIT=on;document.body.classList.toggle('editing',on);bar.hidden=!on;document.getElementById('edBtn').hidden=on||hideBtn;A.ans={};C.i=0;C.ans={};B.path=[];B.reg=null;renderAll();if(on)eMsg('Klik op een tekst om die aan te passen.')}
+document.getElementById('edBtn').addEventListener('click',()=>setEdit(true));
+document.getElementById('eStop').addEventListener('click',()=>{if(document.activeElement)document.activeElement.blur();setEdit(false)});
+function wrapSel(cls){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return eMsg('Selecteer eerst een stuk tekst.');const r=s.getRangeAt(0);if(!r.commonAncestorContainer.parentElement.closest('[data-e]'))return;const el=document.createElement(cls==='b'?'b':'span');if(cls==='tbd')el.className='tbd';try{r.surroundContents(el)}catch(x){el.appendChild(r.extractContents());r.insertNode(el)}}
+function unwrapSel(){const s=getSelection();if(!s.rangeCount)return;let n=s.anchorNode;n=n&&(n.nodeType===1?n:n.parentElement);const t=n&&n.closest('.tbd,b');if(!t)return eMsg('Zet de cursor in een markering of vetgedrukte tekst.');t.replaceWith(...t.childNodes)}
+document.getElementById('eBold').addEventListener('mousedown',e=>{e.preventDefault();wrapSel('b')});
+document.getElementById('eTbd').addEventListener('mousedown',e=>{e.preventDefault();wrapSel('tbd')});
+document.getElementById('eUn').addEventListener('mousedown',e=>{e.preventDefault();unwrapSel()});
+
+/* ---------- editor ---------- */
+const LBL={bron:'Online adres (link naar de versie voor artsen op GitHub)',naam:'Naam',kort:'Korte omschrijving (startpagina)',voor:'Voor wie',niet:'Niet aangewezen',screening:'Wat gebeurt er tijdens de screening',toestellen:'Meetsystemen',praktisch:'Praktisch',extra:'Extra uitleg',naslag:'Tabel in het naslagdocument',kine:'Voorafgaande kine',meet:'Meetsystemen',test:'Testmomenten',label:'Label boven de titel',titel:'Titel',intro:'Inleiding',noot:'Opmerking',optiesTitel:'Titel boven de vormen',opties:'Vorm',tekst:'Tekst',duur:'Duur',slot:'Slotzin',stappen:'Namen van de hoofdstukken',watTitel:'Titel hoofdstuk 1',watTekst:'Tekst hoofdstuk 1 (één alinea per regel)',wel:'Wel doorsturen',zorgpadenTitel:'Titel hoofdstuk 2',trajectTitel:'Titel hoofdstuk 3',traject:'Stap',stap:'Stap',verwijzenTitel:'Titel hoofdstuk 4',verwijzen:'Stappen om te verwijzen',verwijzenNoot:'Opmerking onder de stappen',kennischeckTitel:'Titel kennischeck',vragen:'Vraag',vraag:'Vraag',antwoorden:'Antwoorden',juist:'Juiste antwoord (nummer: 1 = het eerste)',uitleg:'Uitleg',afrondenTitel:'Titel afronding',afrondenTekst:'Tekst afronding',boomTitel:'Titel verwijscheck',uitkomsten:'Uitkomsten',zoVerwijs:'Tekst voor de verwijsinfo',vragenlijst:'Zin over de vragenlijst',tipInfosessie:'Tip infosessie',beperktJa:'Uitkomst: beperkte kine, bovenste ledematen',beperktNee:'Uitkomst: beperkte kine, andere zorgpaden',beperktNek:'Extra zin bij nek',keuzes:'Antwoordmogelijkheden (voor alle casussen)',lijst:'Casus',wie:'Wie',infosessie:'Infosessie',twijfel:'Twijfelgeval',situatie:'Situatie',advies:'Advies',versie:'Versie',laatstAangepast:'Laatst aangepast (datum en naam)',trajectVooraf:'Traject: vooraf',trajectVoorafRugNek:'Traject: vooraf (lage rug en nek)',trajectVerslag:'Traject: verslag',trajectRevalidatie:'Traject: revalidatie',trajectRetest:'Traject: retest',
+ meta:'Versie',start:'Startpagina',zorgpaden:'Zorgpaden (gebruikt in A, B, C en het naslagdocument)',moduleA:'Optie A · korte module',verwijscheck:'Optie B · verwijscheck',casussen:'Optie B · casussen',overzicht:'Optie C · klikbaar overzicht',footer:'Voettekst'};
+const LBLP={'verwijscheck.vragen':'Vragen van de verwijscheck','verwijscheck.vragen.start':'Vraag: regio','verwijscheck.vragen.dur':'Vraag: duur van de klachten','verwijscheck.vragen.rec':'Vraag: aantal episodes','verwijscheck.vragen.oorz':'Vraag: specifieke oorzaak','verwijscheck.vragen.kine':'Vraag: eerdere kine','verwijscheck.vragen.losse':'Vraag: wat onderzoeken (onderste ledematen)','verwijscheck.uitkomsten.acuut':'Uitkomst: acute klachten','verwijscheck.uitkomsten.subacuut':'Uitkomst: 4 weken tot 3 maanden','verwijscheck.uitkomsten.een':'Uitkomst: één episode','verwijscheck.uitkomsten.oorzaak':'Uitkomst: specifieke oorzaak','verwijscheck.uitkomsten.geenkine':'Uitkomst: nog geen kine','verwijscheck.uitkomsten.los':'Uitkomst: losse test','verwijscheck.uitkomsten.ok':'Uitkomst: doorverwijzen','moduleA.wel':'Hoofdstuk 1: wel','moduleA.niet':'Hoofdstuk 1: niet','moduleA.traject':'Hoofdstuk 3: stap','naslag.wel':'Stuur door als','naslag.niet':'Stuur (nog) niet door bij','naslag.traject':'Trajectstap'};
+const lab=(path)=>{const key=path.filter(x=>typeof x==='string').join('.');if(LBLP[key])return LBLP[key];const k=path[path.length-1];if(path[0]==='zorgpaden'&&path.length===2&&D.zorgpaden[k])return D.zorgpaden[k].naam;return LBL[k]||k};
+let W=null;
+const clone=o=>JSON.parse(JSON.stringify(o));
+function field(val,path){
+ const k=esc(JSON.stringify(path)),L=lab(path);
+ if(typeof val==='number')return `<label>${esc(L)}<input type="number" min="1" data-k="${k}" data-ty="num" value="${val}"></label>`;
+ if(typeof val==='string'){const r=Math.min(8,Math.max(1,Math.ceil(val.length/60)));return `<label>${esc(L)}<textarea rows="${r}" data-k="${k}" data-ty="str">${esc(val)}</textarea></label>`}
+ if(Array.isArray(val)){
+  if(val.every(x=>typeof x==='string'))return `<label>${esc(L)} <small>(één per regel)</small><textarea rows="${Math.min(10,val.length+1)}" data-k="${k}" data-ty="lines">${esc(val.join('\n'))}</textarea></label>`;
+  const locked=val.some(x=>x&&typeof x==='object'&&Object.keys(x).some(q=>q[0]==='_'));
+  return val.map((it,i)=>`<fieldset><legend>${esc(L)} ${i+1}</legend>${fields(it,path.concat(i))}${locked?'':`<div class="row"><button type="button" class="mini" data-del="${k}" data-i="${i}">Verwijderen</button></div>`}</fieldset>`).join('')+(locked?'':`<div class="row"><button type="button" class="mini" data-add="${k}">+ ${esc(L)} toevoegen</button></div>`);
+ }
+ if(val&&typeof val==='object')return `<fieldset><legend>${esc(L)}</legend>${fields(val,path)}</fieldset>`;
+ return '';
+}
+function fields(o,path){return Object.keys(o).filter(q=>q[0]!=='_').map(q=>field(o[q],path.concat(q))).join('')}
+function buildForm(){
+ document.getElementById('edForm').innerHTML=Object.keys(W).map(q=>{const v=W[q];const inner=(v&&typeof v==='object'&&!Array.isArray(v))?fields(v,[q]):field(v,[q]);return `<details${q==='zorgpaden'?' open':''}><summary>${esc(LBL[q]||q)}</summary>${inner}</details>`}).join('');
+}
+function setAt(o,path,v){let x=o;for(let i=0;i<path.length-1;i++)x=x[path[i]];x[path[path.length-1]]=v}
+function getAt(o,path){return path.reduce((x,k)=>x[k],o)}
+function collect(){
+ document.querySelectorAll('#edForm [data-k]').forEach(el=>{const path=JSON.parse(el.dataset.k),t=el.dataset.ty;let v=el.value;
+  if(t==='num')v=Math.max(1,parseInt(v,10)||1);else if(t==='lines')v=v.split('\n').map(s=>s.trim()).filter(Boolean);
+  setAt(W,path,v)});
+}
+function blank(o){if(typeof o==='string')return '';if(typeof o==='number')return 1;if(Array.isArray(o))return o.map(blank);const r={};for(const q in o)r[q]=blank(o[q]);return r}
+const ed=document.getElementById('ed'),msg=document.getElementById('edMsg');
+document.getElementById('eMore').addEventListener('click',()=>{if(document.activeElement)document.activeElement.blur();W=clone(D);buildForm();ed.hidden=false;msg.textContent=''});
+document.getElementById('edClose').addEventListener('click',()=>{ed.hidden=true});
+document.getElementById('edForm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;collect();
+ if(b.dataset.add){const path=JSON.parse(b.dataset.add),arr=getAt(W,path);arr.push(blank(arr[arr.length-1]||''))}
+ if(b.dataset.del){const path=JSON.parse(b.dataset.del),arr=getAt(W,path);if(arr.length>1)arr.splice(+b.dataset.i,1)}
+ const sc=document.getElementById('edForm').scrollTop;buildForm();document.getElementById('edForm').scrollTop=sc});
+function apply(){if(ed.hidden)return;collect();if(JSON.stringify(W)!==JSON.stringify(D))snap(null);D=clone(W);A.step=Math.min(A.step,D.moduleA.stappen.length-1);A.ans={};C.i=0;C.ans={};B.path=[];B.reg=null;renderAll()}
+document.getElementById('edPrev').addEventListener('click',()=>{apply();msg.textContent='Voorbeeld bijgewerkt. Vergeet niet op te slaan.'});
+function save(artsen){
+ if(document.activeElement)document.activeElement.blur();
+ apply();D.meta._artsen=artsen?1:0;D.meta._ts=Date.now();
+ const json=JSON.stringify(D,null,1).replace(/</g,'\\u003c');
+ const a0='<script type="application/json" id="inhoud">',i0=SRC.indexOf(a0),i1=SRC.indexOf('</'+'script>',i0);
+ const out=SRC.slice(0,i0+a0.length)+'\n'+json+'\n'+SRC.slice(i1);
+ try{const blob=new Blob([out],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  const d=new Date(),dd=String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();
+  a.href=url;a.download=artsen?'E-learning_zorgpaden.html':'E-learning_zorgpaden_bewerkbaar_'+dd+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  dirty=false;eMsg(artsen?'Opgeslagen als E-learning_zorgpaden.html. Zet het op GitHub.':'Opgeslagen als nieuw bestand in je map Downloads.');msg.textContent=artsen?'Versie voor artsen opgeslagen als E-learning_zorgpaden.html in je map Downloads. Zet dat bestand op GitHub om iedereen de nieuwe versie te tonen.':'Opgeslagen als nieuw bestand in je map Downloads.'}
+ catch(e){msg.textContent='Opslaan lukt hier niet. Open het bestand rechtstreeks in je browser.'}
+}
+document.getElementById('edSave').addEventListener('click',()=>save(false));
+document.getElementById('edSaveA').addEventListener('click',()=>save(true));
+document.getElementById('eSave').addEventListener('click',()=>save(false));
+document.getElementById('eSaveA').addEventListener('click',()=>save(true));
+if(hideBtn)document.getElementById('edBtn').hidden=true;
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- ongedaan maken / opnieuw ---------- */
+const UND=[],RED=[];
+function snap(path){UND.push({d:JSON.stringify(D),p:path});if(UND.length>300)UND.shift();RED.length=0;updUR()}
+function updUR(){const u=document.getElementById('eUndo'),r=document.getElementById('eRedo');if(u)u.disabled=!UND.length;if(r)r.disabled=!RED.length}
+function restore(from,to,word){
+ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-e]'))document.activeElement.blur();
+ if(!from.length){eMsg(word==='undo'?'Er is niets meer om ongedaan te maken.':'Er is niets om opnieuw te doen.');return}
+ const x=from.pop();to.push({d:JSON.stringify(D),p:x.p});D=JSON.parse(x.d);dirty=true;
+ A.step=Math.min(A.step,D.moduleA.stappen.length-1);renderAll();
+ if(typeof ed!=='undefined'&&!ed.hidden){W=clone(D);buildForm()}
+ updUR();
+ const el=x.p&&document.querySelector('[data-e="'+x.p+'"]');
+ if(el&&el.offsetParent){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
+ eMsg(word==='undo'?'Laatste aanpassing ongedaan gemaakt.':'Aanpassing opnieuw gedaan.');
+}
+const undo=()=>restore(UND,RED,'undo'),redo=()=>restore(RED,UND,'redo');
+document.getElementById('eUndo').addEventListener('mousedown',e=>e.preventDefault());
+document.getElementById('eRedo').addEventListener('mousedown',e=>e.preventDefault());
+document.getElementById('eUndo').addEventListener('click',()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('[data-e]'))a.blur();undo()});
+document.getElementById('eRedo').addEventListener('click',()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('[data-e]'))a.blur();redo()});
+document.addEventListener('keydown',e=>{
+ if(!EDIT||!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();
+ const isU=k==='z'&&!e.shiftKey,isR=k==='y'||(k==='z'&&e.shiftKey);if(!isU&&!isR)return;
+ if(e.target.closest&&e.target.closest('#ed'))return; /* in het paneel: gewone tekstvakken */
+ const el=e.target.closest&&e.target.closest('[data-e]');
+ /* binnen een tekst die je nog aan het typen bent: de browser doet het per letter */
+ if(el&&isU&&toMarkup(el).replace(/\*\*\*\*/g,'').trim()!==get(el.dataset.e))return;
+ e.preventDefault();isU?undo():redo();
+},true);
+updUR();
+
+/* ---------- nieuwste inhoud online ophalen ---------- */
+const NEED=Object.keys(D).filter(k=>!k.startsWith('_'));
+function onlineNote(t){ONL=t;const el=document.getElementById('onl');if(el)el.textContent=t?' · '+t:''}
+async function checkOnline(){
+ const bron=(D.meta&&D.meta.bron||'').trim();if(!/^https:\/\//.test(bron))return;
+ if(location.href.split('#')[0].split('?')[0]===bron.split('#')[0])return; /* dit is de online versie zelf */
+ try{
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+  const r=await fetch(bron,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw 0;
+  const txt=await r.text(),a0='<script type="application/json" id="inhoud">',i0=txt.indexOf(a0),i1=txt.indexOf('</'+'script>',i0);
+  if(i0<0||i1<0)throw 0;
+  const N=JSON.parse(txt.slice(i0+a0.length,i1));
+  if(!NEED.every(k=>k in N))throw 0;
+  const lt=+(D.meta._ts||0),nt=+((N.meta||{})._ts||0);
+  if(nt<=lt){onlineNote('dit is de nieuwste versie');return}
+  if(UND.length||dirty){eMsg('Er staat een nieuwere versie online. Sla je werk op en open daarna de nieuwste versie.');return}
+  const keep={_artsen:D.meta._artsen,bron:D.meta.bron},old=D;
+  D=N;D.meta=Object.assign({},N.meta,{_artsen:keep._artsen,bron:N.meta.bron||keep.bron});
+  try{A.step=Math.min(A.step,D.moduleA.stappen.length-1);renderAll()}catch(e){D=old;renderAll();return}
+  onlineNote('bijgewerkt naar de nieuwste online versie');
+  if(EDIT)eMsg('De nieuwste online versie is geladen.');
+ }catch(e){onlineNote('')}
+}
+
+renderAll();route();
+if(location.hash==='#bewerken')setEdit(true);
+checkOnline();
+}
+
+</script>
+</body>
+</html>
